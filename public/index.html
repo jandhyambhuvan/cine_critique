@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineCritique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Auth Guard -->
+<script>
+  if (!localStorage.getItem("cinecritique_token")) {
+    window.location.href = "login.html";
+  }
+</script>
+
+<button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="logo">CINE<span>CRITIQUE</span></div>
+
+  <nav class="nav-links">
+    <a href="#" onclick="showHome()">Home</a>
+    <a href="#" onclick="showTrending()">Trending</a>
+    <a href="#" onclick="showTopRated()">Top Rated</a>
+    <a href="#" onclick="showMyReviews()">My Reviews</a>
+  </nav>
+
+  <div class="user-section">
+    <span id="welcomeUser"></span>
+    <button class="logout-btn" onclick="logout()">Sign Out</button>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3 class="now-playing">NOW PLAYING</h3>
+    <div id="movieList"></div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- HOME GRID -->
+    <div id="homeSection" class="home-grid" style="display:none;"></div>
+
+    <!-- MOVIE DETAILS -->
+    <div id="movieDetails" style="display:none;">
+
+      <div class="movie-card">
+        <img class="poster" src="" alt="poster">
+
+        <div class="details">
+          <div class="tags"></div>
+          <h1 id="movieTitle"></h1>
+
+          <div class="rating">
+            <div id="overallStars" class="big-stars">☆☆☆☆☆</div>
+            <strong id="overallNumber">0.0</strong>
+            <span class="director" id="movieDirector"></span>
+          </div>
+
+          <p id="movieDescription"></p>
+
+          <div class="buttons">
+            <button class="primary" onclick="openTrailer()">▶ Access Premiere</button>
+            <button id="vaultBtn" class="secondary" onclick="toggleVault()">♡ Save to Vault</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="review-section">
+        <div class="submit-review">
+          <h2>Submit Review</h2>
+          <input type="text" id="reviewUsername" placeholder="ScreenName" readonly>
+
+          <div class="stars-input" id="starInput">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+
+          <textarea id="reviewText" placeholder="Your professional assessment..."></textarea>
+          <button class="publish" onclick="publishReview()">Publish to Network</button>
+        </div>
+
+        <div class="community">
+          <h2>Community Log</h2>
+          <div id="commentList"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- Trailer Modal -->
+<div id="trailerModal" class="trailer-modal">
+  <div class="trailer-content">
+    <span class="close-btn" onclick="closeTrailer()">✖</span>
+    <iframe id="trailerFrame" src="" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
