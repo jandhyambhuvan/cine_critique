@@ -1,6 +1,6 @@
 # 🎬 CineCritique — MongoDB Edition
 
-Full-stack movie review website. Same UI as the original, powered by **MongoDB + Node.js/Express** instead of localStorage.
+Full-stack movie review website, powered by **MongoDB + Node.js/Express** instead of localStorage.
 
 ---
 
